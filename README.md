@@ -3,11 +3,13 @@
 [![check](https://github.com/Jackela/clarityokr-skill/actions/workflows/check.yml/badge.svg)](https://github.com/Jackela/clarityokr-skill/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Agent Skill for [ClarityOKR](https://github.com/Jackela/ClarityOKR)'s clarify-to-OKR behavior. It turns a vague goal into one Objective and measurable Key Results: one mutually exclusive question at a time, then progress, review, regenerate-by-id, and Markdown or JSON export.
+Agent Skill for [ClarityOKR](https://github.com/Jackela/ClarityOKR)'s clarify-to-OKR behavior. It turns a vague goal into one Objective and measurable Key Results: one mutually exclusive question at a time, then progress, review, regenerate-by-id, and Markdown or JSON export. The checker follows ClarityOKR v0.3.9 (`4cc69ed`).
 
-The Electron app, its installers, tray, and SQLite database stay in `Jackela/ClarityOKR`. This repository publishes the skill. The checker follows ClarityOKR v0.3.9 (`4cc69ed`).
+## Two repositories
 
-The skill directory is `clarityokr/`. That name matches the `name` field in [`clarityokr/SKILL.md`](clarityokr/SKILL.md).
+The desktop app stays in [Jackela/ClarityOKR](https://github.com/Jackela/ClarityOKR): installers, the tray, the sticky note, and `clarityokr.db`. This repository publishes the agent skill for that same v0.3.9 behavior.
+
+GitHub treats `Jackela/clarityokr` as the existing desktop repository, so this repository is named `clarityokr-skill`. The Agent Skills spec requires the directory that contains `SKILL.md` to be named `clarityokr`, matching `name` in [`clarityokr/SKILL.md`](clarityokr/SKILL.md). Copy that directory, not the repository root.
 
 ## Install
 

@@ -2,6 +2,12 @@
 
 Notable changes to this skill are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version numbers are the `metadata.version` in `clarityokr/SKILL.md`.
 
+## [Unreleased]
+
+### Changed
+
+- Document the split with Jackela/ClarityOKR, why this repository is named `clarityokr-skill`, and which secret-scanning settings a user-owned public repository can enable.
+
 ## [0.1.1] - 2026-12-11
 
 ### Added
