@@ -20,4 +20,4 @@ One topic per pull request. CI must pass on Node.js 20, 22, and 24.
 
 When a change is visible to someone using the skill or the checker, add a line under `## [Unreleased]` in `CHANGELOG.md` before opening the pull request. Create that heading if it is not there. Use `Added`, `Changed`, or `Fixed`.
 
-The directory that contains `SKILL.md` stays named `clarityokr`, matching the `name` field. Limits live in the `LIMITS` block at the top of `clarityokr/scripts/okr.mjs`. Tests import `validate` and `renderMarkdown` from that file, and the draft command is run as a real process.
+The directory that contains `SKILL.md` stays named `clarityokr`, matching the `name` field. Limits live in the `LIMITS` block at the top of `clarityokr/scripts/okr.mjs`. Tests import `validate` and `renderMarkdown` from that file. The draft command and the review, progress, and regenerate commands are run as real processes.
