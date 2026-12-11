@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "intent": "ship the closed loop",
+  "status": "completed",
+  "period": "2026-Q4",
+  "objective": "Ship the \"closed loop\" / v2",
+  "keyResults": [
+    {
+      "id": "kr-1",
+      "statement": "Release 3 times per week",
+      "successMetric": "releases per week",
+      "progress": 40,
+      "status": "at_risk",
+      "removedAt": null
+    },
+    {
+      "id": "kr-2",
+      "statement": "Cut escaped defects below 5%",
+      "successMetric": null,
+      "progress": 20,
+      "status": "in_progress",
+      "removedAt": null
+    },
+    {
+      "id": "kr-3",
+      "statement": "Retire the old importer\nkeep the data",
+      "successMetric": null,
+      "progress": 30,
+      "status": "in_progress",
+      "removedAt": "2026-10-07T00:00:00.000Z"
+    }
+  ],
+  "review": {
+    "wentWell": "Shipped the progress UI.",
+    "fellShort": "",
+    "nextSteps": "Plan the next quarter.",
+    "snapshotAt": "2026-10-08T00:00:00.000Z",
+    "savedAt": "2026-10-08T00:00:00.000Z",
+    "snapshot": []
+  }
+}
