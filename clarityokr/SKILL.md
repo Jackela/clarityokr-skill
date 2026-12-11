@@ -4,7 +4,7 @@ description: "用 ClarityOKR 的澄清流程把模糊意图写成一条 Objectiv
 license: MIT
 compatibility: Requires Node.js 20 or newer to run scripts/okr.mjs.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   source: "Jackela/ClarityOKR v0.3.9 contracts (4cc69ed)"
 ---
 
@@ -58,6 +58,6 @@ node scripts/okr.mjs check --draft <file.json>
 
 ## 5. 进度、复盘、重生成、保存
 
-只有用户要记进度、写复盘、重生成关键结果或保存文件时，读 [references/lifecycle.md](references/lifecycle.md)，按那里的身份规则改同一份 JSON。
+只有用户要记进度、写复盘、重生成关键结果或保存文件时，读 [references/lifecycle.md](references/lifecycle.md)，按那里的身份规则改同一份 JSON。改完用同一页里的 `check-review`、`check-progress` 或 `check-regen` 核对；只通过 `check` 还不够，形状合法也不代表身份没被改掉。
 
 保存时写两份并排的文件：校验通过的 JSON，以及 render 出来的 Markdown。用户没要文件之前，文档留在对话里。

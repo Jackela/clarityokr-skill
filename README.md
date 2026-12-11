@@ -30,9 +30,12 @@ node scripts/okr.mjs self-test
 node scripts/okr.mjs check path/to/okr.json
 node scripts/okr.mjs check --draft path/to/okr.json
 node scripts/okr.mjs render path/to/okr.json
+node scripts/okr.mjs check-review before.json after.json
+node scripts/okr.mjs check-progress path/to/okr.json path/to/okr.json.progress.jsonl
+node scripts/okr.mjs check-regen before.json after.json --returned returned.json
 ```
 
-`check` exits 0 when the JSON matches the v0.3.9 limits. `--draft` may sit on either side of the path. `render` prints the Markdown reading copy. The script has no dependencies.
+`check` exits 0 when the JSON matches the v0.3.9 limits. `--draft` may sit on either side of the path. `render` prints the Markdown reading copy. `check-review`, `check-progress`, and `check-regen` enforce the review snapshot, the append-only progress log, and regenerate-by-id. The script has no dependencies.
 
 ## Layout
 
