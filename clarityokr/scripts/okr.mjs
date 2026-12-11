@@ -403,14 +403,15 @@ Plan the next quarter.
 }
 
 function main(argv) {
-  const [command, file] = argv;
+  const positional = argv.filter((arg) => !arg.startsWith('-'));
+  const [command, file] = positional;
+  const draft = argv.includes('--draft');
   if (command === 'self-test') {
     selfTest();
     return;
   }
   if ((command === 'check' || command === 'render') && file) {
     const doc = readJson(file);
-    const draft = argv.includes('--draft');
     const errors = validate(doc, { draft });
     if (errors.length > 0) {
       console.error(errors.join('\n'));
@@ -420,7 +421,7 @@ function main(argv) {
     else console.log('ok');
     return;
   }
-  console.error('Usage: node okr.mjs check <file.json> [--draft] | render <file.json> | self-test');
+  console.error('Usage: node okr.mjs check [--draft] <file.json> | render <file.json> | self-test');
   process.exit(2);
 }
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -76,4 +77,12 @@ test('checker accepts a 3-key-result draft and rejects the other v0.3.9 limit br
 
   const atCap = validate({ ...sample, objective: '目'.repeat(200) });
   assert.deepEqual(atCap.filter((error) => error.startsWith('objective:')), []);
+});
+
+test('CLI check --draft reads the file when the flag comes before the path', () => {
+  const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../scripts/okr.mjs');
+  const draft = path.join(fixtures, 'valid-draft.json');
+  const result = spawnSync(process.execPath, [script, 'check', '--draft', draft], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), 'ok');
 });
