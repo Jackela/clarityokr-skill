@@ -1,14 +1,17 @@
 # clarityokr-skill
 
+[![check](https://github.com/Jackela/clarityokr-skill/actions/workflows/check.yml/badge.svg)](https://github.com/Jackela/clarityokr-skill/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Agent Skill for [ClarityOKR](https://github.com/Jackela/ClarityOKR)'s clarify-to-OKR behavior. It turns a vague goal into one Objective and measurable Key Results: one mutually exclusive question at a time, then progress, review, regenerate-by-id, and Markdown or JSON export.
 
-The Electron desktop app, its installers, tray, and SQLite database stay in `Jackela/ClarityOKR`. This repository publishes the skill only. The contract it checks is ClarityOKR v0.3.9 (`4cc69ed`).
+The Electron app, its installers, tray, and SQLite database stay in `Jackela/ClarityOKR`. This repository publishes the skill. The checker follows ClarityOKR v0.3.9 (`4cc69ed`).
 
-The skill directory is `clarityokr/`. That name matches the `name` field in `clarityokr/SKILL.md`.
+The skill directory is `clarityokr/`. That name matches the `name` field in [`clarityokr/SKILL.md`](clarityokr/SKILL.md).
 
 ## Install
 
-Copy the skill directory into the folder your agent scans, and keep the directory name `clarityokr`:
+Copy that directory into the folder your agent scans. Keep the directory name `clarityokr`:
 
 ```bash
 git clone https://github.com/Jackela/clarityokr-skill.git
@@ -16,11 +19,11 @@ mkdir -p ~/.agents/skills
 cp -R clarityokr-skill/clarityokr ~/.agents/skills/clarityokr
 ```
 
-The same `clarityokr` folder works for other Agent Skills clients (`~/.claude/skills/`, `~/.codex/skills/`). Install the folder itself, not the repository root.
+The same folder works for other Agent Skills clients (`~/.claude/skills/`, `~/.codex/skills/`). Install `clarityokr/`, not the repository root.
 
 ## Run the checker
 
-From `clarityokr/`:
+From `clarityokr/`, with Node.js 20 or newer:
 
 ```bash
 node scripts/okr.mjs self-test
@@ -29,17 +32,31 @@ node scripts/okr.mjs check --draft path/to/okr.json
 node scripts/okr.mjs render path/to/okr.json
 ```
 
-`check` reads a JSON document and exits 0 when it matches the v0.3.9 limits. `render` prints the Markdown reading copy. The script has no dependencies and needs Node.js 20 or newer.
+`check` exits 0 when the JSON matches the v0.3.9 limits. `--draft` may sit on either side of the path. `render` prints the Markdown reading copy. The script has no dependencies.
 
-## Tests
+## Layout
 
-From the repository root:
+| Path | Role |
+| --- | --- |
+| `clarityokr/SKILL.md` | Instructions the agent loads |
+| `clarityokr/references/lifecycle.md` | Progress, review freeze, regenerate-by-id, save |
+| `clarityokr/scripts/okr.mjs` | Checker and Markdown renderer. `LIMITS` is the source of the numbers |
+| `clarityokr/tests/` | Tests that import those functions and run the documented draft command |
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). From the repository root:
 
 ```bash
 node --test clarityokr/tests/*.test.mjs
 node clarityokr/scripts/okr.mjs self-test
 ```
 
-## License
+CI runs that suite on Node.js 20, 22, and 24. `.nvmrc` is 22.
 
-[MIT](LICENSE)
+## Further reading
+
+- [Changelog](CHANGELOG.md)
+- [Security](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [License](LICENSE)

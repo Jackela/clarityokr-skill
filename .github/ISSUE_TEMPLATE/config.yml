@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ClarityOKR desktop app
+    url: https://github.com/Jackela/ClarityOKR/issues/new/choose
+    about: Installers, the tray, the sticky note window, and the SQLite database.
+  - name: Security report
+    url: https://github.com/Jackela/clarityokr-skill/security/advisories/new
+    about: Report a vulnerability in this skill privately.
